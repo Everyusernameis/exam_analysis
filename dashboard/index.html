@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GATE CSE Exam Paper Analysis Dashboard</title>
+    <meta name="description" content="GATE CS exam paper analysis — topic weightage trends, predictions for 2027, and year-wise comparison.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background animated gradient -->
+    <div class="bg-gradient"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="10" fill="url(#logo-grad)"/>
+                        <path d="M12 28V14h8c1.5 0 2.7.5 3.6 1.4.9.9 1.4 2 1.4 3.2 0 1-.3 1.9-.9 2.6-.6.7-1.3 1.2-2.3 1.5L26 28h-3.5l-3.5-5H15.5v5H12zm3.5-8h4.2c.6 0 1.1-.2 1.4-.6.4-.4.5-.8.5-1.4s-.2-1-.5-1.4c-.3-.4-.8-.6-1.4-.6H15.5v4z" fill="white"/>
+                        <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1>GATE CSE Analysis</h1>
+                    <p class="subtitle">Topic weightage trends & 2027 predictions</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="status-indicator" id="statusIndicator">
+                    <div class="status-dot"></div>
+                    <span>Checking...</span>
+                </div>
+                <button class="btn btn-primary" id="ingestBtn" onclick="ingestAll()">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a.5.5 0 0 1 .5.5v5.793l2.146-2.147a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 1 1 .708-.708L7.5 7.293V1.5A.5.5 0 0 1 8 1zM2 13.5a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5z"/></svg>
+                    Ingest PDFs
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader-card">
+            <div class="spinner"></div>
+            <h3 id="loadingTitle">Processing PDFs...</h3>
+            <p id="loadingDesc">Extracting questions, tagging topics, computing weightage</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <main id="mainContent">
+
+        <!-- Issues Banner (shown when there are issues) -->
+        <section class="issues-section" id="issuesSection" style="display:none;">
+            <div class="issues-card">
+                <div class="issues-header">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    <h2>Issues Detected</h2>
+                </div>
+                <div class="issues-list" id="issuesList"></div>
+            </div>
+        </section>
+
+        <!-- Stats overview cards -->
+        <section class="stats-grid" id="statsGrid">
+            <div class="stat-card" id="statYears">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="valYears">—</span>
+                    <span class="stat-label">Papers Processed</span>
+                </div>
+            </div>
+            <div class="stat-card" id="statQuestions">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #f97316);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="valQuestions">—</span>
+                    <span class="stat-label">Total Questions</span>
+                </div>
+            </div>
+            <div class="stat-card" id="statTopics">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #14b8a6);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="valTopics">—</span>
+                    <span class="stat-label">CSE Topics</span>
+                </div>
+            </div>
+            <div class="stat-card" id="statPrediction">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="valPrediction">—</span>
+                    <span class="stat-label">Trend Prediction</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts section -->
+        <section class="charts-grid" id="chartsSection" style="display:none;">
+
+            <!-- Topic Weightage Bar Chart (latest year) -->
+            <div class="chart-card wide">
+                <div class="chart-header">
+                    <h3>📊 Topic-wise Marks Distribution</h3>
+                    <div class="chart-controls">
+                        <select id="yearSelector" onchange="loadYearAnalysis(this.value)"></select>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Topic Trends Line Chart -->
+            <div class="chart-card wide">
+                <div class="chart-header">
+                    <h3>📈 Topic Trends Across Years</h3>
+                    <p class="chart-desc">How each topic's marks changed over the years</p>
+                </div>
+                <div class="chart-container large">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Pie chart + Radar side by side -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>🍩 Topic Distribution</h3>
+                    <p class="chart-desc" id="pieChartYear">Latest year breakdown</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>🎯 2027 Predictions</h3>
+                    <p class="chart-desc">Forecasted marks with confidence intervals</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="predictionChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Prediction Details Table -->
+            <div class="chart-card wide">
+                <div class="chart-header">
+                    <h3>🔮 2027 Prediction Details</h3>
+                    <p class="chart-desc">Weighted linear regression with 90% confidence intervals</p>
+                </div>
+                <div class="table-wrapper">
+                    <table id="predictionTable">
+                        <thead>
+                            <tr>
+                                <th>Topic</th>
+                                <th>Predicted Marks</th>
+                                <th>Confidence Range</th>
+                                <th>Trend</th>
+                                <th>R²</th>
+                                <th>Visual</th>
+                            </tr>
+                        </thead>
+                        <tbody id="predictionBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Heatmap comparison -->
+            <div class="chart-card wide">
+                <div class="chart-header">
+                    <h3>🌡️ Year-over-Year Topic Heatmap</h3>
+                    <p class="chart-desc">Compare topic marks across all processed years</p>
+                </div>
+                <div class="heatmap-container" id="heatmapContainer"></div>
+            </div>
+
+            <!-- Paper processing status -->
+            <div class="chart-card wide">
+                <div class="chart-header">
+                    <h3>📄 Processed Papers</h3>
+                </div>
+                <div class="papers-grid" id="papersGrid"></div>
+            </div>
+        </section>
+
+        <!-- Empty state when no data -->
+        <section class="empty-state" id="emptyState" style="display:none;">
+            <div class="empty-card">
+                <div class="empty-icon">📚</div>
+                <h2>No Data Yet</h2>
+                <p>Click <strong>"Ingest PDFs"</strong> to process the GATE exam papers and generate analysis.</p>
+                <p class="empty-hint">6 PDFs detected: 2019, 2020, 2021, 2023, 2025, 2026</p>
+                <button class="btn btn-primary btn-lg" onclick="ingestAll()">
+                    <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a.5.5 0 0 1 .5.5v5.793l2.146-2.147a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 1 1 .708-.708L7.5 7.293V1.5A.5.5 0 0 1 8 1zM2 13.5a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5z"/></svg>
+                    Process All Papers Now
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>GATE CSE Exam Paper Analysis Dashboard — Powered by FastAPI + Chart.js</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

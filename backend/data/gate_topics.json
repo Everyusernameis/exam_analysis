@@ -1,0 +1,64 @@
+{
+  "topics": {
+    "APT": {
+      "name": "General Aptitude",
+      "color": "#6366f1",
+      "keywords": ["aptitude", "verbal", "numerical", "reasoning", "english", "grammar", "sentence", "paragraph", "analogy", "ratio", "proportion", "percentage", "profit", "loss", "speed", "distance", "time", "average", "mixture", "series", "puzzle", "antonym", "synonym", "combinatorics", "probability basic", "logical", "arrangement", "seating", "calendar", "clock", "direction", "blood relation", "expenditure", "lakhs"]
+    },
+    "DM": {
+      "name": "Discrete Mathematics",
+      "color": "#8b5cf6",
+      "keywords": ["graph theory", "tree", "spanning tree", "vertex", "edge", "clique", "isomorphic", "bipartite", "eulerian", "hamiltonian", "chromatic", "boolean algebra", "lattice", "group theory", "ring", "field", "set theory", "relation", "function", "permutation", "combination", "propositional logic", "predicate logic", "tautology", "satisfiable", "recurrence relation", "generating function", "pigeonhole", "inclusion exclusion", "counting", "mathematical induction", "proof", "contrapositive", "modular arithmetic", "gcd", "lcm", "prime", "number theory", "partial order", "poset", "hasse diagram"]
+    },
+    "LA": {
+      "name": "Linear Algebra & Calculus",
+      "color": "#a78bfa",
+      "keywords": ["matrix", "determinant", "eigenvalue", "eigenvector", "linear transformation", "rank", "null space", "vector space", "basis", "orthogonal", "gram schmidt", "differential equation", "integration", "differentiation", "limit", "continuity", "taylor series", "fourier", "laplace", "gradient", "divergence", "curl", "calculus", "maxima", "minima", "saddle point", "partial derivative", "double integral", "triple integral", "mean value theorem", "cauchy", "convergence", "sequence", "series"]
+    },
+    "ALGO": {
+      "name": "Algorithms & Data Structures",
+      "color": "#f59e0b",
+      "keywords": ["algorithm", "sorting", "searching", "binary search", "quick sort", "merge sort", "heap sort", "insertion sort", "bubble sort", "selection sort", "time complexity", "space complexity", "big o", "recurrence", "dynamic programming", "greedy", "divide and conquer", "backtracking", "branch and bound", "graph algorithm", "bfs", "dfs", "dijkstra", "bellman ford", "floyd warshall", "prim", "kruskal", "topological sort", "strongly connected", "minimum spanning tree", "data structure", "stack", "queue", "linked list", "array", "hash table", "hashing", "balanced tree", "avl", "red black", "b tree", "trie", "heap", "priority queue", "amortized", "np hard", "np complete", "p np", "reduction", "knapsack", "lcs", "lis", "matrix chain", "optimal", "mst", "shortest path", "flow", "matching", "string matching", "kmp", "rabin karp"]
+    },
+    "OS": {
+      "name": "Operating Systems",
+      "color": "#ef4444",
+      "keywords": ["operating system", "process", "thread", "scheduling", "round robin", "fcfs", "sjf", "priority scheduling", "multilevel queue", "deadlock", "mutex", "semaphore", "monitor", "synchronization", "critical section", "race condition", "banker algorithm", "memory management", "paging", "segmentation", "virtual memory", "page replacement", "lru", "fifo", "optimal replacement", "thrashing", "page fault", "demand paging", "file system", "inode", "directory", "disk scheduling", "sstf", "scan", "c scan", "raid", "interrupt", "context switch", "system call", "kernel", "user mode", "kernel mode", "pipe", "socket", "shared memory", "message passing", "fork", "exec", "zombie", "orphan", "cpu scheduling", "multi programming", "multi tasking"]
+    },
+    "DBMS": {
+      "name": "Database Management",
+      "color": "#10b981",
+      "keywords": ["database", "dbms", "sql", "relational", "normalization", "1nf", "2nf", "3nf", "bcnf", "4nf", "5nf", "functional dependency", "closure", "candidate key", "primary key", "foreign key", "super key", "er diagram", "entity", "attribute", "relationship", "transaction", "acid", "atomicity", "consistency", "isolation", "durability", "concurrency", "serializability", "lock", "two phase locking", "timestamp ordering", "mvcc", "deadlock", "rollback", "commit", "indexing", "b tree index", "hash index", "query optimization", "join", "natural join", "outer join", "inner join", "projection", "selection", "union", "intersection", "difference", "aggregation", "group by", "having", "view", "trigger", "stored procedure", "cursor", "recovery", "log", "checkpoint", "undo", "redo", "relational algebra", "tuple calculus", "domain calculus"]
+    },
+    "CN": {
+      "name": "Computer Networks",
+      "color": "#3b82f6",
+      "keywords": ["network", "tcp", "udp", "ip", "http", "https", "ftp", "smtp", "dns", "dhcp", "arp", "rarp", "icmp", "routing", "switching", "osi model", "physical layer", "data link layer", "network layer", "transport layer", "session layer", "presentation layer", "application layer", "ethernet", "mac address", "ip address", "ipv4", "ipv6", "subnet", "cidr", "nat", "protocol", "packet", "frame", "bit", "bandwidth", "throughput", "latency", "congestion", "flow control", "error control", "crc", "checksum", "hamming code", "sliding window", "go back n", "selective repeat", "stop and wait", "csma", "collision", "wifi", "wireless", "socket programming", "rip", "ospf", "bgp", "distance vector", "link state", "multicast", "broadcast", "unicast", "firewall", "vpn", "ssl", "tls", "cryptography network", "rsa", "des", "aes"]
+    },
+    "COA": {
+      "name": "Computer Organization & Architecture",
+      "color": "#f97316",
+      "keywords": ["computer organization", "computer architecture", "processor", "cpu", "alu", "control unit", "register", "instruction set", "risc", "cisc", "pipelining", "hazard", "data hazard", "control hazard", "structural hazard", "forwarding", "stall", "branch prediction", "cache", "cache memory", "direct mapped", "set associative", "fully associative", "hit rate", "miss rate", "write through", "write back", "memory hierarchy", "dram", "sram", "rom", "flash", "bus", "io", "interrupt driven", "dma", "memory mapped", "booth algorithm", "floating point", "ieee 754", "twos complement", "ones complement", "adder", "subtractor", "multiplier", "sequential circuit", "combinational circuit", "flip flop", "latch", "mux", "demux", "encoder", "decoder", "arithmetic", "logic unit", "instruction cycle", "fetch", "decode", "execute", "program counter", "stack pointer", "addressing mode", "direct", "indirect", "immediate", "indexed", "virtual machine", "io controller"]
+    },
+    "TOC": {
+      "name": "Theory of Computation",
+      "color": "#ec4899",
+      "keywords": ["automata", "finite automaton", "dfa", "nfa", "regular language", "regular expression", "pumping lemma", "context free grammar", "cfg", "pushdown automaton", "pda", "cnf", "gnf", "parse tree", "ambiguous grammar", "turing machine", "tm", "decidable", "undecidable", "halting problem", "reduction", "recursive", "recursively enumerable", "language hierarchy", "chomsky hierarchy", "type 0", "type 1", "type 2", "type 3", "closure property", "intersection", "complement", "concatenation", "kleene star", "minimal dfa", "equivalence", "acceptance", "rejection", "transition function", "alphabet", "string", "language", "epsilon", "null string"]
+    },
+    "CD": {
+      "name": "Compiler Design",
+      "color": "#14b8a6",
+      "keywords": ["compiler", "lexical analysis", "lexer", "token", "scanner", "syntax analysis", "parser", "parsing", "ll1", "lr", "slr", "lalr", "clr", "first set", "follow set", "parse table", "shift reduce", "reduce reduce", "ambiguous", "left recursion", "left factoring", "semantic analysis", "type checking", "symbol table", "intermediate code", "three address code", "code generation", "code optimization", "register allocation", "data flow analysis", "reaching definition", "live variable", "available expression", "loop optimization", "dead code elimination", "constant folding", "constant propagation", "strength reduction", "peephole", "grammar", "production", "derivation", "sentential form", "handle", "item", "closure"]
+    },
+    "PROG": {
+      "name": "Programming & C",
+      "color": "#84cc16",
+      "keywords": ["c program", "pointer", "array", "struct", "union", "malloc", "calloc", "free", "recursion", "function", "parameter", "argument", "scope", "storage class", "static", "extern", "auto", "register", "typedef", "enum", "preprocessor", "macro", "header file", "bitwise", "output of program", "printf", "scanf", "string function", "file handling", "linked list c", "queue c", "stack c", "tree c", "void pointer", "null pointer", "dangling pointer", "memory leak", "undefined behavior", "oop", "inheritance", "polymorphism", "encapsulation", "overloading", "overriding", "virtual", "template", "stl", "java", "python"]
+    },
+    "SE": {
+      "name": "Software Engineering",
+      "color": "#64748b",
+      "keywords": ["software engineering", "sdlc", "waterfall", "agile", "scrum", "spiral", "prototype", "requirement", "design pattern", "uml", "use case", "class diagram", "sequence diagram", "cohesion", "coupling", "software testing", "unit testing", "integration testing", "system testing", "black box", "white box", "code coverage", "bug", "defect", "version control", "git", "project management", "cost estimation", "cocomo", "function point", "software metric", "maintenance", "refactoring", "continuous integration", "deployment"]
+    }
+  }
+}
